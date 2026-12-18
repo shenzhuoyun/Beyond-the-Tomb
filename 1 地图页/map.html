@@ -66,7 +66,7 @@
     .tomb-intro-card[data-site="zhao"] .dual-plan{animation:plan-dim .9s ease 5s forwards}
     @keyframes plan-dim{to{opacity:.08;transform:scale(.85)}}
     @media(max-width:760px){.tomb-intro-card{grid-template-columns:1fr;gap:20px;padding:22px}.tomb-visual{min-height:220px;max-height:32vh}.tomb-copy{padding-bottom:8px}.tomb-title{margin:8px 0 12px}.tomb-story{font-size:14px}.tomb-actions{margin-top:16px}.tomb-close{right:8px;top:8px}}
-    @media(max-width:760px){.intro-panel{left:14px;top:auto;bottom:14px;transform:none;width:min(480px,calc(100vw - 28px));padding:22px}.brand{font-size:36px}.divider{margin:16px 0}.intro-copy{font-size:15px;line-height:1.8}.actions{margin-top:18px}.panel-foot{margin-top:16px}.map-controls{top:12px;right:12px}.legend{right:12px;bottom:12px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.artifact img{height:130px}}
+    @media(max-width:760px){.intro-panel{left:14px;top:auto;bottom:14px;transform:none;width:min(480px,calc(100vw - 28px));padding:22px}.brand{font-size:36px}.divider{margin:16px 0}.intro-copy{font-size:15px;line-height:1.8}.actions{margin-top:18px}.panel-foot{margin-top:16px}.map-controls{top:12px;right:12px;gap:4px}.map-controls .map-control{padding:7px 8px;font-size:11px}.legend{right:12px;bottom:12px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.artifact img{height:130px}}
     @media(max-width:420px){.intro-panel{padding:19px}.brand{font-size:31px}.intro-copy{font-size:14px}.action{min-width:0;flex:1;padding:11px 8px;font-size:14px}.catalog-grid{gap:8px}.artifact img{height:105px}}
   </style>
 </head>
@@ -125,6 +125,18 @@
     </article>
   </div>
   <script>window._AMapSecurityConfig={securityJsCode:'bf7cc7c1577d302e5628215a59813d50'};</script>
+  <script>
+    (()=>{
+      const music=document.querySelector('#mapMusic'),toggle=document.querySelector('#mapMusicToggle');
+      music.volume=.25;
+      let playing=false;
+      const sync=()=>{playing=!music.paused;toggle.textContent=playing?'音乐：关闭':'音乐：播放';toggle.setAttribute('aria-pressed',String(playing))};
+      const start=()=>music.play().then(sync).catch(sync);
+      toggle.addEventListener('click',()=>playing?(music.pause(),sync()):start());
+      start();
+      document.addEventListener('pointerdown',event=>{if(!playing&&!event.target.closest('#mapMusicToggle'))start()},{once:true});
+    })();
+  </script>
   <script src="https://webapi.amap.com/maps?v=2.0&key=213b807c452381b658fa911c27be6245&plugin=AMap.DistrictSearch"></script>
   <script>
     const tombData=[
@@ -189,7 +201,6 @@
     document.querySelector('#closeCatalog').addEventListener('click',()=>backdrop.classList.remove('show'));
     backdrop.addEventListener('click',event=>{if(event.target===backdrop)backdrop.classList.remove('show')});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'){backdrop.classList.remove('show');closeTombIntro()}});
-    const mapMusic=document.querySelector('#mapMusic'),mapMusicToggle=document.querySelector('#mapMusicToggle');mapMusic.volume=.25;let mapMusicOn=false;function syncMapMusic(){mapMusicOn=!mapMusic.paused;mapMusicToggle.textContent=mapMusicOn?'音乐：关闭':'音乐：播放';mapMusicToggle.setAttribute('aria-pressed',String(mapMusicOn))}async function startMapMusic(){try{await mapMusic.play();syncMapMusic()}catch(e){syncMapMusic()}}function stopMapMusic(){mapMusic.pause();syncMapMusic()}mapMusicToggle.addEventListener('click',()=>mapMusicOn?stopMapMusic():startMapMusic());mapMusic.play().then(syncMapMusic).catch(syncMapMusic);document.addEventListener('pointerdown',event=>{if(!mapMusicOn&&!event.target.closest('#mapMusicToggle'))startMapMusic()},{once:true});
   </script>
 </body>
 </html>
