@@ -22,6 +22,10 @@
     .map-point-label{position:absolute;left:12px;top:-10px;z-index:2;padding:3px 7px;border:1px solid #b39a6377;background:#11100ded;color:#eee1c5;font-size:11px;letter-spacing:.05em;white-space:nowrap;pointer-events:none;box-shadow:0 3px 12px #0008}.map-point[data-id="xi"] .map-point-label{left:auto;right:13px;top:-28px}.map-point[data-id="zhao"] .map-point-label{left:auto;right:13px}.map-point[data-id="huai"] .map-point-label,.map-point[data-id="yuelian"] .map-point-label{top:8px;left:10px}
     .info-window{min-width:180px;padding:14px 16px;border:1px solid #bda064;background:#15120def;color:#eee4d1;box-shadow:0 10px 35px #000a;backdrop-filter:blur(12px)}.info-window h3{margin:0 0 7px;color:#ddc17c;font-size:17px;font-weight:400}.info-window p{margin:0;color:#bdb19b;font-size:13px}.tour-link{display:inline-block;margin-top:12px;padding:8px 11px;border:1px solid #a98c50;color:#eed79e;text-decoration:none;font-size:13px}.tour-link:hover{background:#49391f;color:#fff}
     .catalog-backdrop{position:fixed;z-index:20;inset:0;display:none;place-items:center;padding:20px;background:#050403d9;backdrop-filter:blur(8px)}.catalog-backdrop.show{display:grid}.catalog{width:min(900px,94vw);max-height:88vh;overflow:auto;padding:24px;border:1px solid #a98d55;background:#14120e;box-shadow:0 20px 80px #000}.catalog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.catalog h2{margin:0;color:#e0c57f;font-weight:400;letter-spacing:.12em}.catalog-close{border:1px solid #78633c;padding:7px 11px;background:#1d1912;color:#eadcbd;font:14px KaiTi,serif;cursor:pointer}.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.artifact{overflow:hidden;border:1px solid #594a31;background:#0d0c0a}.artifact img{display:block;width:100%;height:175px;object-fit:cover;background:#080706}.artifact.museum-object img{object-fit:contain;padding:8px;background:#080706}.artifact figcaption{display:flex;flex-direction:column;gap:4px;padding:9px 11px;color:#d9c99f;font-size:14px;letter-spacing:.05em}.artifact figcaption span{color:#a79570;font-size:11px;letter-spacing:.12em}.catalog-note{margin:15px 0 0;color:#988a6d;font-size:12px;line-height:1.7}
+    .catalog-tools{display:flex;justify-content:flex-end;margin:0 0 13px}.tomb-figure-map-open{padding:8px 13px;border:1px solid #a98d55;background:#211b11;color:#efdda9;font:14px KaiTi,serif;letter-spacing:.08em;cursor:pointer}.tomb-figure-map-open:hover{background:#40321d;border-color:#e1c67e}
+    .figure-map-backdrop{position:fixed;z-index:35;inset:0;display:none;place-items:center;padding:18px;background:#050403e8;backdrop-filter:blur(8px)}.figure-map-backdrop.show{display:grid}.figure-map{width:min(1080px,96vw);max-height:92vh;overflow:auto;padding:clamp(18px,3vw,32px);border:1px solid #a98d55;background:linear-gradient(145deg,#19160f,#0d0c0a);box-shadow:0 24px 90px #000}.figure-map-head{display:flex;justify-content:space-between;align-items:start;gap:14px}.figure-map-head h2{margin:0;color:#e0c57f;font-weight:400;letter-spacing:.12em}.figure-map-head p{margin:7px 0 0;color:#a79570;font-size:12px;line-height:1.7}.figure-map-close{flex:none;border:1px solid #78633c;padding:7px 11px;background:#1d1912;color:#eadcbd;font:14px KaiTi,serif;cursor:pointer}.figure-map-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.8fr);gap:18px;margin-top:18px}.figure-plan{width:100%;padding:12px;border:1px solid #57482e;background:#0a0907}.figure-plan .axis{stroke:#78633c;stroke-dasharray:5 5}.figure-plan .room{fill:#17140f;stroke:#b49a61;stroke-width:2}.figure-plan .side{fill:#211a10;stroke:#937846;stroke-width:1.5}.figure-plan .label{fill:#e6d5ad;font:15px KaiTi,serif;text-anchor:middle}.figure-plan .sub{fill:#a38e5e;font:11px KaiTi,serif;text-anchor:middle}.figure-plan .yong-dot{fill:#b74432;stroke:#f0d497;stroke-width:2}.figure-plan .yong-dot.alt{fill:#d0ad63}.figure-plan .zone{cursor:pointer}.figure-plan .zone:hover .room,.figure-plan .zone:focus .room,.figure-plan .zone.active .room{fill:#382a17;stroke:#e1c67e;filter:drop-shadow(0 0 6px #c5a45c66);outline:none}.figure-map-info{min-height:260px;padding:17px;border:1px solid #57482e;background:#11100d}.figure-map-info h3{margin:0 0 8px;color:#e0c57f;font-size:19px;font-weight:400}.figure-map-info p{margin:0;color:#d1c5ae;font-size:14px;line-height:1.8}.figure-map-info small{display:block;margin-top:12px;color:#9d8a62;line-height:1.7}.figure-map-items{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.figure-map-item{width:92px;padding:5px;border:1px solid #57482e;background:#0a0907;color:#d9c99f;text-align:center;font:11px KaiTi,serif;cursor:pointer}.figure-map-item img{display:block;width:100%;height:80px;object-fit:contain;margin-bottom:5px}.figure-map-method{margin:12px 0 0;color:#948569;font-size:11px;line-height:1.7}@media(max-width:720px){.figure-map-layout{grid-template-columns:1fr}.figure-map-info{min-height:0}.figure-plan .label{font-size:18px}.figure-map-backdrop{padding:8px}}
+    .artifact{cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}.artifact:hover,.artifact:focus-visible{border-color:#d7bd7c;transform:translateY(-2px);box-shadow:0 8px 22px #0008;outline:none}.artifact:after{content:"点击查看介绍";display:block;padding:0 11px 10px;color:#a8915c;font-size:11px;letter-spacing:.08em}
+    .artifact-detail-backdrop{position:fixed;z-index:40;inset:0;display:none;place-items:center;padding:20px;background:#050403e8;backdrop-filter:blur(8px)}.artifact-detail-backdrop.show{display:grid}.artifact-detail{position:relative;display:grid;grid-template-columns:minmax(220px,.9fr) minmax(280px,1.1fr);gap:28px;width:min(820px,94vw);max-height:88vh;overflow:auto;padding:28px;border:1px solid #a98d55;background:linear-gradient(145deg,#19160f,#0d0c0a);box-shadow:0 24px 90px #000}.artifact-detail-image{width:100%;height:min(58vh,480px);object-fit:contain;background:#080706;border:1px solid #594a31}.artifact-detail-copy{align-self:center}.artifact-detail-kicker{color:#ad9258;font-size:12px;letter-spacing:.18em}.artifact-detail-title{margin:10px 0 18px;color:#e7d6ad;font-size:clamp(23px,3vw,32px);font-weight:400}.artifact-detail-text{color:#d1c5ae;font-size:15px;line-height:2;white-space:pre-line}.artifact-detail-source{margin-top:18px;color:#968768;font-size:11px;line-height:1.8}.artifact-detail-source a{color:#c5aa6d;text-decoration:underline;text-underline-offset:3px}.artifact-detail-close{position:absolute;right:12px;top:12px;border:1px solid #78633c;padding:7px 11px;background:#1d1912;color:#eadcbd;font:14px KaiTi,serif;cursor:pointer}@media(max-width:650px){.artifact-detail{grid-template-columns:1fr;gap:16px;padding:20px}.artifact-detail-image{height:32vh}.artifact-detail-copy{padding-bottom:8px}}
     body.map-exploring .intro-panel{opacity:0;transform:translate(-25px,-50%);pointer-events:none;transition:opacity .6s,transform .6s}.return-intro{position:fixed;z-index:12;left:22px;top:22px;display:none;padding:10px 16px;border:1px solid #b39a6377;background:#12110fdd;color:#e7d6ad;font:15px KaiTi,"楷体",serif;cursor:pointer}.map-exploring .return-intro{display:block}.ornament{display:none!important}
     .tomb-intro-backdrop{position:fixed;z-index:30;inset:0;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at center,#17130fb8,#030302ed 78%);backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .7s}
     .tomb-intro-backdrop.show{opacity:1;pointer-events:auto}
@@ -92,6 +96,7 @@
   <div class="legend"><div class="legend-item"><i class="legend-dot featured"></i>可进入探索</div><div class="legend-item"><i class="legend-dot"></i>陵墓遗址</div></div>
   <div class="catalog-backdrop" id="catalogBackdrop" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
     <section class="catalog"><div class="catalog-head"><h2 id="catalogTitle">文物图鉴 · 明蜀王陵博物馆藏品</h2><button class="catalog-close" id="closeCatalog">关闭</button></div>
+      <div class="catalog-tools"><button class="tomb-figure-map-open" id="openFigureMap" type="button">查看僖王陵俑位图</button></div>
       <div class="catalog-grid">
         <figure class="artifact"><img src="../2%20%E5%83%96%E7%8E%8B%E9%99%B5/2%20%E5%89%8D%E5%BA%AD%20%E5%89%8D%E6%AE%BF/%E7%A2%91%E9%A2%9D.jpeg" alt="圹志碑额"><figcaption>圹志碑额</figcaption></figure>
         <figure class="artifact"><img src="../2%20%E5%83%96%E7%8E%8B%E9%99%B5/2%20%E5%89%8D%E5%BA%AD%20%E5%89%8D%E6%AE%BF/%E7%A2%91%E6%96%87.jpeg" alt="圹志碑文"><figcaption>僖王圹志碑文</figcaption></figure>
@@ -115,6 +120,39 @@
         <figure class="artifact museum-object"><img src="../5%20%E6%96%87%E7%89%A9%E9%A1%B5/%E6%98%8E%E4%B8%89%E5%BD%A9%E7%90%89%E7%92%83%E9%AA%91%E4%BB%95%E4%BF%91.jpg" alt="明三彩琉璃骑仕俑"><figcaption><strong>明三彩琉璃骑仕俑</strong><span>定王次妃墓</span></figcaption></figure>
       </div><p class="catalog-note">收录遗址现场资料与明蜀王陵博物馆公布的文物图像，并标注所属墓葬。点击地图遗址点，可查看对应介绍。</p>
     </section>
+  </div>
+  <div class="figure-map-backdrop" id="figureMapBackdrop" role="dialog" aria-modal="true" aria-labelledby="figureMapTitle" aria-hidden="true">
+    <section class="figure-map"><header class="figure-map-head"><div><h2 id="figureMapTitle">僖王陵陶俑分布示意</h2><p>点击墓室分区，查看该区域的俑群与出土信息</p></div><button class="figure-map-close" id="closeFigureMap" type="button">返回图鉴</button></header>
+      <div class="figure-map-layout">
+        <svg class="figure-plan" viewBox="0 0 760 390" role="img" aria-label="僖王陵由前庭、正庭、中庭、后殿组成的俑位分区示意图">
+          <path class="axis" d="M380 16V370"/>
+          <g class="zone active" tabindex="0" role="button" data-zone="front-court" aria-label="前庭两厢与三门">
+            <rect class="room" x="250" y="25" width="260" height="70" rx="3"/><rect class="side" x="160" y="34" width="78" height="52"/><rect class="side" x="522" y="34" width="78" height="52"/>
+            <circle class="yong-dot" cx="178" cy="49" r="6"/><circle class="yong-dot" cx="198" cy="68" r="6"/><circle class="yong-dot" cx="220" cy="49" r="6"/><circle class="yong-dot" cx="540" cy="49" r="6"/><circle class="yong-dot" cx="560" cy="68" r="6"/><circle class="yong-dot" cx="582" cy="49" r="6"/>
+            <text class="label" x="380" y="66">前庭</text><text class="sub" x="199" y="108">东西厢：武士俑、马俑（研究对比）</text><text class="sub" x="380" y="87">三门附近另有武士俑列阵（研究对比）</text>
+          </g>
+          <g class="zone" tabindex="0" role="button" data-zone="front-hall" aria-label="正庭前室两厢">
+            <rect class="room" x="220" y="125" width="320" height="76" rx="3"/><rect class="side" x="105" y="132" width="104" height="62"/><rect class="side" x="551" y="132" width="104" height="62"/>
+            <circle class="yong-dot alt" cx="125" cy="150" r="5"/><circle class="yong-dot alt" cx="145" cy="175" r="5"/><circle class="yong-dot alt" cx="168" cy="150" r="5"/><circle class="yong-dot alt" cx="570" cy="150" r="5"/><circle class="yong-dot alt" cx="592" cy="175" r="5"/><circle class="yong-dot alt" cx="628" cy="150" r="5"/>
+            <text class="label" x="380" y="170">正庭（前室）</text><text class="sub" x="380" y="190">厢房前俑群与随葬器物</text>
+          </g>
+          <g class="zone" tabindex="0" role="button" data-zone="middle-hall" aria-label="中庭">
+            <rect class="room" x="205" y="230" width="350" height="76" rx="3"/><rect class="side" x="92" y="237" width="103" height="62"/><rect class="side" x="565" y="237" width="103" height="62"/>
+            <circle class="yong-dot alt" cx="116" cy="253" r="5"/><circle class="yong-dot alt" cx="145" cy="279" r="5"/><circle class="yong-dot alt" cx="177" cy="253" r="5"/><circle class="yong-dot alt" cx="584" cy="253" r="5"/><circle class="yong-dot alt" cx="615" cy="279" r="5"/><circle class="yong-dot alt" cx="646" cy="253" r="5"/>
+            <text class="label" x="380" y="276">中庭</text><text class="sub" x="380" y="296">侍立文官、女俑与持物侍俑</text>
+          </g>
+          <g class="zone" tabindex="0" role="button" data-zone="rear-hall" aria-label="后殿">
+            <rect class="room" x="250" y="335" width="260" height="42" rx="3"/><circle class="yong-dot alt" cx="292" cy="355" r="5"/><circle class="yong-dot alt" cx="468" cy="355" r="5"/><text class="label" x="380" y="362">后殿（棺室）</text>
+          </g>
+          <text class="sub" x="380" y="386">入口 → 墓室纵深</text>
+        </svg>
+        <aside class="figure-map-info" id="figureMapInfo" aria-live="polite"></aside>
+      </div>
+      <p class="figure-map-method">图示依据：故宫学刊《明代藩王坟的形制布局》记载僖王陵出土陶俑425件，并称其陈列与蜀世子地宫大体相近；僖王陵发掘简报将遗物按前庭、正庭、中庭、后殿分区，未逐件记录原位。因此图中按墓室分区展示，具体队列参考该文的蜀世子地宫记录。</p>
+    </section>
+  </div>
+  <div class="artifact-detail-backdrop" id="artifactDetailBackdrop" role="dialog" aria-modal="true" aria-labelledby="artifactDetailTitle" aria-hidden="true">
+    <article class="artifact-detail"><button class="artifact-detail-close" id="closeArtifactDetail" type="button">返回图鉴</button><img class="artifact-detail-image" id="artifactDetailImage" alt=""><div class="artifact-detail-copy"><div class="artifact-detail-kicker" id="artifactDetailKicker">明蜀王陵 · 文物说明</div><h2 class="artifact-detail-title" id="artifactDetailTitle"></h2><p class="artifact-detail-text" id="artifactDetailText"></p><div class="artifact-detail-source" id="artifactDetailSource"></div></div></article>
   </div>
   <div class="tomb-intro-backdrop" id="tombIntro" role="dialog" aria-modal="true" aria-labelledby="tombIntroTitle" aria-hidden="true">
     <article class="tomb-intro-card" id="tombIntroCard" data-site="">
@@ -200,7 +238,48 @@
     document.querySelector('#openCatalog').addEventListener('click',()=>backdrop.classList.add('show'));
     document.querySelector('#closeCatalog').addEventListener('click',()=>backdrop.classList.remove('show'));
     backdrop.addEventListener('click',event=>{if(event.target===backdrop)backdrop.classList.remove('show')});
-    document.addEventListener('keydown',event=>{if(event.key==='Escape'){backdrop.classList.remove('show');closeTombIntro()}});
+    const artifactDescriptions={
+      '圹志碑额':['僖王陵墓志的碑额部分。碑额和碑文一起记录墓主身份、世系与生平，是理解墓主人及其葬制的重要文字材料。','僖王陵 · 墓志石刻'],
+      '圹志碑文':['碑文记述僖王朱友壎的身世、袭封、病逝和安葬经过，也保留了明代宗室墓志的叙述方式。页面漫游中可放大查看碑文细节。原文：王讳友壎，蜀悼庄世子之季嫡子，献王之孙，靖王之弟也，母妃刘氏。永乐七年二月十九日生。二十二年十月十一日册封为罗江王，妃赵氏。宣德七年九月二十日袭封为蜀王。王淳厚端淑，言动率礼，未尝有过。尝患风疾，既愈矣，九年复作。遣人驰奏，上亟命医往视。阅月，复奏疾加，特遣太监昌盛以御医盛启东驰视。既行，而讣音至矣。其薨以是年六月二十一日，享年二十有六。上闻讣震悼，辍视朝三日。遣永康侯徐安往祭，赐谥僖。命有司治丧葬，以宣德十年三月十三日葬于成都府华阳县积善乡正觉山之原。呜呼！王以帝室至亲，早嗣爵位，秉德循礼，宜享福永久，而遽至大故，非命也耶！谨述大概，纳之圹中，用垂不朽焉。谨志。‌','僖王陵 · 墓志文字'],
+      '龙纹构件':['石构件表面以高浮雕刻出盘曲龙身和云纹。它与地宫中的仿木石构、琉璃构件共同构成殿宇式装饰。','僖王陵 · 建筑装饰'],
+      '石雕燔炉':['石雕燔炉是墓室陈设中的祭祀器具。僖王陵漫游资料将其置于前庭空间，提示这里除了安葬，也通过炉、桌等陈设营造礼仪场景。','僖王陵 · 前庭陈设'],
+      '龙椅纹样':['这组纹样来自中庭红砂石龙纹宝座。宝座与中庭空间共同形成具有王府礼仪意味的陈设；图中呈现的是局部纹饰，页面漫游中可查看它所在的位置。','僖王陵 · 中庭陈设'],
+      '壁画云纹':['云纹装饰见于寝殿壁画与琉璃构件。云气纹样常用于营造祥瑞、升腾的视觉意象；此处仅说明图像题材，不据此推断墓主具体宗教信仰。','僖王陵 · 寝殿装饰'],
+      '昭王陵王妃碑':['这块残碑为昭王妃刘氏圹志。现存文字残损，仍可辨认部分身份与合葬信息。它是确认昭王陵夫妻合葬关系的重要材料之一。','昭王陵 · 墓志资料'],
+      '昭王陵过仙桥':['墓室隔墙上的门洞俗称“过仙桥”，连接左右棺室。它让并置的夫妻棺室之间形成可通行的门口，也成为理解合葬墓空间关系的关键细节。','昭王陵 · 墓室结构'],
+      '昭王陵龙纹石刻':['棺床石刻以龙纹为主要装饰。龙纹与王室身份和墓室等级相关；具体纹样布局可在昭王陵漫游中对照棺床整体观看。','昭王陵 · 棺床装饰'],
+      '丹凤朝阳图案':['此图案位于昭王妃棺室装饰中。凤鸟与朝阳构成画面主题，与另一棺室的龙纹装饰并置观看，可以理解墓室如何通过不同纹样表现夫妻合葬关系。','昭王陵 · 王妃棺室'],
+      '明琉璃內侍俑':['馆方目录将此俑列为僖王陵出土。人物着长袍、戴冠帽，双手合于胸前，呈侍立姿态。僖王陵共出土陶俑425件；研究将其中的女侍、捧物侍俑与墓室生活陈设联系起来。','僖王陵 · 侍立俑'],
+      '明三彩琉璃将军俑':['馆方目录将此俑列为僖王陵出土。人物头戴盔饰、身披甲胄，双手作执兵器状，属于武士俑。故宫学刊对僖王陵俑群的陈列作了与蜀世子地宫的比较，可在俑位图中查看分区复原。','僖王陵 · 武士俑'],
+      '明琉璃近侍俑':['馆方目录将此俑列为僖王陵出土。人物戴冠帽、着长袍，双手交叠侍立。蜀王陵中的侍从俑以明器形象表现王府侍者。','僖王陵 · 近侍俑'],
+      '明三彩琉璃婢女捧食盒俑':['馆方目录将此俑列为昭王陵出土。两名婢女双手托举食盒，衣裙施黄、绿等彩釉，表现侍奉场景。','昭王陵 · 婢女俑'],
+      '明三彩琉璃抚琴俑':['馆方目录列为昭王陵出土。俑像坐于琴案前，双手置于琴面，呈抚琴演奏姿态。蜀王陵出土的乐俑与仪仗、侍从俑共同组成墓中随葬人物群，反映明器对王府音乐生活和礼仪场面的表现。','昭王陵 · 乐俑｜馆藏归属据博物馆目录'],
+      '明三彩琉璃胡人俑':['馆方以“胡人俑”命名并列为昭王陵出土。俑像骑马，人物具有浓密须发，服饰与面貌采用明代陶俑中常见的异域人物造型。','昭王陵 · 骑马俑'],
+      '明三彩琉璃仪仗俑':['馆方目录将此俑列为昭王陵出土。它与同墓出土的骑马俑、乐俑共同呈现仪仗和侍从题材。','昭王陵 · 仪仗俑'],
+      '持盾俑':['博物馆目录收录“持盾俑”。图中人物站在大型兽面纹圆盾之后，盾牌占据画面主体。相关蜀王陵陶俑研究也记录了持兽面圆盾站立的仪仗人物；此条目的具体墓葬归属，现有目录未注明。','明蜀王陵馆藏 · 盾牌俑｜具体墓葬归属待考'],
+      '明红陶近侍俑':['馆方目录将其列为定王次妃王氏墓出土。俑像着深色长袍、戴帽，双手托持一件折叠状物品，呈侍从姿态。它与僖王陵、昭王陵的彩釉陶俑材质和色彩不同，提醒我们不同墓葬的随葬组合并不完全相同。','定王次妃王氏墓 · 红陶近侍俑'],
+      '明三彩琉璃骑仕俑':['馆方目录将此俑列为定王次妃王氏墓出土。人物骑马而行，服饰与马具构成出行随从形象。','定王次妃王氏墓 · 骑马俑']
+    };
+    const detailBackdrop=document.querySelector('#artifactDetailBackdrop'),detailImage=document.querySelector('#artifactDetailImage'),detailTitle=document.querySelector('#artifactDetailTitle'),detailKicker=document.querySelector('#artifactDetailKicker'),detailText=document.querySelector('#artifactDetailText'),detailSource=document.querySelector('#artifactDetailSource');
+    const referenceLinks='<a href="http://mswlbwg.cn/main.aspx" target="_blank" rel="noopener">明蜀王陵博物馆藏品目录</a> · <a href="https://cbgc.scol.com.cn/news/916416" target="_blank" rel="noopener">川观新闻：蜀王陵与彩釉陶俑</a> · <a href="https://www.dpm.org.cn/Uploads/File/2019/12/15/u5df5eae7554e5.pdf" target="_blank" rel="noopener">故宫学刊：《明代藩王坟的形制布局》</a>';
+    function openArtifactDetail(card){const image=card.querySelector('img');const name=image.alt;const info=artifactDescriptions[name]||['馆藏图像与所属遗址信息已收录。','明蜀王陵 · 文物图鉴'];detailImage.src=image.src;detailImage.alt=name;detailTitle.textContent=name;detailKicker.textContent=info[1];detailText.textContent=info[0];detailSource.innerHTML=`资料来源：${referenceLinks}`;detailBackdrop.classList.add('show');detailBackdrop.setAttribute('aria-hidden','false')}
+    function closeArtifactDetail(){detailBackdrop.classList.remove('show');detailBackdrop.setAttribute('aria-hidden','true')}
+    document.querySelectorAll('.artifact').forEach(card=>{const image=card.querySelector('img');card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',`查看${image.alt}介绍`);card.addEventListener('click',()=>openArtifactDetail(card));card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openArtifactDetail(card)}})});
+    const figureBackdrop=document.querySelector('#figureMapBackdrop'),figureInfo=document.querySelector('#figureMapInfo');
+    const figureZones={
+      'front-court':{title:'前庭 · 两侧厢房与三门',text:'僖王陵前庭两侧各有厢房。故宫学刊整理指出，僖王陵陶俑陈列与蜀世子地宫大体相近；对照该墓的明确记录，前庭两厢置武士俑和马俑，通向前室的门前另有执矛武士俑列阵。',items:[['明三彩琉璃将军俑','明三彩琉璃将军俑.jpg']],note:'俑阵按研究论文中的相近地宫陈设关系绘制。'},
+      'front-hall':{title:'正庭（前室）· 两侧厢房',text:'正庭两侧设有仿木厢房。对照蜀世子地宫的公开陈设记录，两侧厢房前的仪仗队伍分列成排，包含牵马、乐器和执仪仗人物。这里显示的是这类队伍在墓室中的分区关系。',items:[],note:'红点表示俑群所在区域，不对应馆藏某一件的精确原位。'},
+      'middle-hall':{title:'中庭 · 礼仪与侍从空间',text:'僖王陵出土有侍立文官俑、女俑，以及捧圆盒、镜、巾等物的侍俑。故宫学刊将僖王陵俑群整体陈列与蜀世子地宫作比较；此处按中庭分区展示相关侍从题材。',items:[['明琉璃內侍俑','明琉璃內侍俑.jpg'],['明琉璃近侍俑','明琉璃近侍俑.jpg'],['明三彩琉璃婢女捧食盒俑','明三彩琉璃婢女捧食盒俑.jpg']],note:'僖王陵俑群类别据研究论文；图示按墓室分区呈现。'},
+      'rear-hall':{title:'后殿（棺室）· 近侍随葬',text:'研究资料记录，僖王陵有少量女侍俑置于中室和棺室。棺室中的侍立人物将王府侍从的形象延伸至寝殿空间。',items:[['明琉璃內侍俑','明琉璃內侍俑.jpg'],['明琉璃近侍俑','明琉璃近侍俑.jpg']],note:'女侍俑位于中室及棺室，出自故宫学刊对僖王陵资料的整理。'}
+    };
+    function showFigureZone(zoneId){const zone=figureZones[zoneId];if(!zone)return;document.querySelectorAll('.figure-plan .zone').forEach(node=>node.classList.toggle('active',node.dataset.zone===zoneId));figureInfo.innerHTML=`<h3>${zone.title}</h3><p>${zone.text}</p><div class="figure-map-items">${zone.items.map(([name,file])=>`<button class="figure-map-item" type="button" data-object="${name}"><img src="../5%20%E6%96%87%E7%89%A9%E9%A1%B5/${encodeURIComponent(file)}" alt="">${name}</button>`).join('')}</div><small>${zone.note}</small>`;figureInfo.querySelectorAll('.figure-map-item').forEach(button=>button.addEventListener('click',()=>{const card=[...document.querySelectorAll('.artifact')].find(item=>item.querySelector('img')?.alt===button.dataset.object);if(card)openArtifactDetail(card)}))}
+    document.querySelector('#openFigureMap').addEventListener('click',()=>{figureBackdrop.classList.add('show');figureBackdrop.setAttribute('aria-hidden','false');showFigureZone('front-court')});
+    function closeFigureMap(){figureBackdrop.classList.remove('show');figureBackdrop.setAttribute('aria-hidden','true')}
+    document.querySelector('#closeFigureMap').addEventListener('click',closeFigureMap);figureBackdrop.addEventListener('click',event=>{if(event.target===figureBackdrop)closeFigureMap()});
+    document.querySelectorAll('.figure-plan .zone').forEach(zone=>{zone.addEventListener('click',()=>showFigureZone(zone.dataset.zone));zone.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showFigureZone(zone.dataset.zone)}})});
+    document.querySelector('#closeArtifactDetail').addEventListener('click',closeArtifactDetail);
+    detailBackdrop.addEventListener('click',event=>{if(event.target===detailBackdrop)closeArtifactDetail()});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(detailBackdrop.classList.contains('show')){closeArtifactDetail();return}if(figureBackdrop.classList.contains('show')){closeFigureMap();return}backdrop.classList.remove('show');closeTombIntro()}});
   </script>
 </body>
 </html>
