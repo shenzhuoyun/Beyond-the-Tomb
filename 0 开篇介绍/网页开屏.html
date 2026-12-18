@@ -41,7 +41,7 @@
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],page=$('#page'),names=$$('.name'),lines=$$('.connector'),story=$('#story'),skip=$('#skip'),enter=$('#enter');let timers=[];const later=(f,t)=>timers.push(setTimeout(f,t));
 
-const music=document.querySelector('#introMusic'),musicToggle=document.querySelector('#musicToggle');music.volume=.25;let musicOn=false;async function startMusic(){if(musicOn)return;try{await music.play();musicOn=true;musicToggle.textContent='开篇音乐：关闭';musicToggle.setAttribute('aria-pressed','true')}catch(e){musicToggle.textContent='开篇音乐：点击播放';console.info('浏览器暂未允许自动播放，等待用户交互',e)}}function stopMusic(){music.pause();musicOn=false;musicToggle.textContent='开篇音乐：播放';musicToggle.setAttribute('aria-pressed','false')}musicToggle.addEventListener('click',()=>musicOn?stopMusic():startMusic());startMusic();document.addEventListener('pointerdown',()=>{if(!musicOn)startMusic()},{once:true});
+const music=document.querySelector('#introMusic'),musicToggle=document.querySelector('#musicToggle');music.volume=.125;let musicOn=false;async function startMusic(){if(musicOn)return;try{await music.play();musicOn=true;musicToggle.textContent='开篇音乐：关闭';musicToggle.setAttribute('aria-pressed','true')}catch(e){musicToggle.textContent='开篇音乐：点击播放';console.info('浏览器暂未允许自动播放，等待用户交互',e)}}function stopMusic(){music.pause();musicOn=false;musicToggle.textContent='开篇音乐：播放';musicToggle.setAttribute('aria-pressed','false')}musicToggle.addEventListener('click',()=>musicOn?stopMusic():startMusic());startMusic();document.addEventListener('pointerdown',()=>{if(!musicOn)startMusic()},{once:true});
 // 动画节奏：缩短开篇停留
 const lineGroups=[[0],[1],[2,3],[4],[5],[6],[7],[8],[9],[10]];
 let t=400;
