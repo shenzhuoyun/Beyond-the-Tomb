@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100d">
+  <title>见墓知明 · 明蜀王陵数字漫游</title>
+  <style>
+    :root{--gold:#d7bd7c;--gold-soft:#aa925c;--paper:#eee5d3;--ink:#11100d;--red:#a83c2c}
+    *{box-sizing:border-box}html,body,#container{width:100%;height:100%;margin:0;background:#11100d}body{overflow:hidden;color:var(--paper);font-family:"KaiTi","楷体",STKaiti,serif}
+    #container{position:absolute;inset:0}
+    .map-wash{position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(90deg,#0a0908a6 0%,transparent 44%,#10100d18 100%),radial-gradient(ellipse at 77% 74%,transparent 25%,#08080645 100%)}
+    .intro-panel{position:absolute;z-index:5;left:clamp(18px,4vw,64px);top:50%;transform:translateY(-50%);width:min(500px,42vw);padding:clamp(25px,3.6vw,48px);border:1px solid #c2a66b8c;background:linear-gradient(145deg,#17140feF,#0c0b09f2 72%);box-shadow:0 24px 90px #0009,inset 0 0 50px #c29e4b0a;backdrop-filter:blur(13px)}
+    .intro-panel:before,.intro-panel:after{position:absolute;content:"";width:35px;height:35px;border-color:#d0b576;opacity:.8;pointer-events:none}.intro-panel:before{left:8px;top:8px;border-left:1px solid;border-top:1px solid}.intro-panel:after{right:8px;bottom:8px;border-right:1px solid;border-bottom:1px solid}
+    .eyebrow{color:var(--gold);font-size:12px;letter-spacing:.34em;text-transform:uppercase}.brand{margin:12px 0 6px;color:#f1e5c9;font-size:clamp(35px,4.1vw,54px);font-weight:400;letter-spacing:.14em;text-shadow:0 0 28px #c6a36635}.brand-en{color:#b39b67;font:11px/1.6 Georgia,serif;letter-spacing:.26em}.divider{display:flex;align-items:center;gap:12px;margin:25px 0;color:#ad9258;font-size:12px;letter-spacing:.18em}.divider:before,.divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#9a7e48)}.divider:after{transform:scaleX(-1)}
+    .intro-copy{margin:0;color:#d5cbb8;font-size:clamp(16px,1.35vw,18px);line-height:2.05;letter-spacing:.045em}.intro-copy+p{margin-top:12px}.actions{display:flex;gap:12px;margin-top:30px}.action{min-width:134px;padding:12px 19px;border:1px solid #9c814d;background:#211b11;color:#eedba9;text-align:center;text-decoration:none;font-size:16px;letter-spacing:.1em;transition:background .25s,border-color .25s,transform .25s}.action.primary{background:linear-gradient(135deg,#8c6b32,#604720);border-color:#d3b66b;color:#fff0c7}.action:hover{transform:translateY(-2px);background:#40321d;border-color:#e1c67e}.panel-foot{margin-top:28px;color:#8f8268;font:10px/1.7 Georgia,serif;letter-spacing:.2em}.panel-foot span{color:#b59b63}
+    .tomb-list{position:fixed;z-index:8;left:22px;top:112px;display:none;width:min(300px,25vw);max-height:calc(100vh - 146px);overflow:auto;padding:15px;border:1px solid #b39a6377;background:#11100fee;box-shadow:0 14px 45px #0009;backdrop-filter:blur(10px)}.map-exploring .tomb-list{display:block}.tomb-list-title{margin:0 0 10px;color:#d7bd7c;font-size:15px;letter-spacing:.14em}.tomb-list-items{display:grid;gap:7px}.tomb-list-item{width:100%;padding:9px 11px;border:1px solid #78633c;background:#191610;color:#e7d6ad;text-align:left;font:14px KaiTi,"楷体",serif;cursor:pointer;transition:background .2s,border-color .2s}.tomb-list-item:hover,.tomb-list-item:focus-visible{background:#382c19;border-color:#d0b576}.tomb-list-item small{display:block;margin-top:3px;color:#9f906f;font-size:11px}.map-exploring .legend{bottom:18px}@media(max-width:760px){.tomb-list{left:12px;top:72px;width:min(260px,70vw);max-height:43vh}.return-intro{left:12px;top:10px}}
+    .map-controls{position:absolute;z-index:4;right:24px;top:22px;display:flex;gap:8px}.map-control{border:1px solid #b39a6377;background:#12110fdd;padding:9px 14px;color:#e7d6ad;font:13px "KaiTi","楷体",serif;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px)}.map-control:hover{background:#372c1b;border-color:#d2b66e}.map-music-control[aria-pressed="true"]{border-color:#d0b576;color:#f1dfb4;box-shadow:0 0 14px #d2af6730}
+    .legend{position:absolute;z-index:4;right:25px;bottom:22px;display:flex;gap:16px;padding:10px 14px;border:1px solid #b39a634d;background:#11100dd9;color:#d2c4a6;font-size:12px;backdrop-filter:blur(8px)}.legend-item{display:flex;align-items:center;gap:7px}.legend-dot{width:10px;height:10px;border-radius:50%;background:#ad3428;box-shadow:0 0 10px #d9543b}.legend-dot.featured{width:13px;height:13px;background:#d1ad62;box-shadow:0 0 12px #d1ad62}
+    .marker-explore,.marker-basic{position:relative;border-radius:50%;cursor:pointer;transition:transform .2s}.marker-explore{width:24px;height:24px;background:#d2af67;border:2px solid #fff1c8;box-shadow:0 0 0 5px #d2af6733,0 0 22px #d2af67}.marker-basic{width:14px;height:14px;background:#b33d2d;border:1.5px solid #ffe7c6;box-shadow:0 0 0 4px #b33d2d33,0 0 12px #c94634}.marker-explore:hover,.marker-basic:hover{transform:scale(1.18)}
+    .map-point{position:relative;width:0;height:0}.map-point .marker-explore,.map-point .marker-basic{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}.map-point:hover .marker-explore,.map-point:hover .marker-basic{transform:translate(-50%,-50%) scale(1.18)}
+    .map-point-label{position:absolute;left:12px;top:-10px;z-index:2;padding:3px 7px;border:1px solid #b39a6377;background:#11100ded;color:#eee1c5;font-size:11px;letter-spacing:.05em;white-space:nowrap;pointer-events:none;box-shadow:0 3px 12px #0008}.map-point[data-id="xi"] .map-point-label{left:auto;right:13px;top:-28px}.map-point[data-id="zhao"] .map-point-label{left:auto;right:13px}.map-point[data-id="huai"] .map-point-label,.map-point[data-id="yuelian"] .map-point-label{top:8px;left:10px}
+    .info-window{min-width:180px;padding:14px 16px;border:1px solid #bda064;background:#15120def;color:#eee4d1;box-shadow:0 10px 35px #000a;backdrop-filter:blur(12px)}.info-window h3{margin:0 0 7px;color:#ddc17c;font-size:17px;font-weight:400}.info-window p{margin:0;color:#bdb19b;font-size:13px}.tour-link{display:inline-block;margin-top:12px;padding:8px 11px;border:1px solid #a98c50;color:#eed79e;text-decoration:none;font-size:13px}.tour-link:hover{background:#49391f;color:#fff}
+    .catalog-backdrop{position:fixed;z-index:20;inset:0;display:none;place-items:center;padding:20px;background:#050403d9;backdrop-filter:blur(8px)}.catalog-backdrop.show{display:grid}.catalog{width:min(900px,94vw);max-height:88vh;overflow:auto;padding:24px;border:1px solid #a98d55;background:#14120e;box-shadow:0 20px 80px #000}.catalog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.catalog h2{margin:0;color:#e0c57f;font-weight:400;letter-spacing:.12em}.catalog-close{border:1px solid #78633c;padding:7px 11px;background:#1d1912;color:#eadcbd;font:14px KaiTi,serif;cursor:pointer}.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.artifact{overflow:hidden;border:1px solid #594a31;background:#0d0c0a}.artifact img{display:block;width:100%;height:175px;object-fit:cover;background:#080706}.artifact.museum-object img{object-fit:contain;padding:8px;background:#080706}.artifact figcaption{display:flex;flex-direction:column;gap:4px;padding:9px 11px;color:#d9c99f;font-size:14px;letter-spacing:.05em}.artifact figcaption span{color:#a79570;font-size:11px;letter-spacing:.12em}.catalog-note{margin:15px 0 0;color:#988a6d;font-size:12px;line-height:1.7}
+    body.map-exploring .intro-panel{opacity:0;transform:translate(-25px,-50%);pointer-events:none;transition:opacity .6s,transform .6s}.return-intro{position:fixed;z-index:12;left:22px;top:22px;display:none;padding:10px 16px;border:1px solid #b39a6377;background:#12110fdd;color:#e7d6ad;font:15px KaiTi,"楷体",serif;cursor:pointer}.map-exploring .return-intro{display:block}.ornament{display:none!important}
+    .tomb-intro-backdrop{position:fixed;z-index:30;inset:0;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at center,#17130fb8,#030302ed 78%);backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .7s}
+    .tomb-intro-backdrop.show{opacity:1;pointer-events:auto}
+    .tomb-intro-card{position:relative;display:grid;grid-template-columns:minmax(260px,.95fr) minmax(320px,1.05fr);gap:clamp(20px,4vw,54px);width:min(1080px,94vw);max-height:90vh;overflow:auto;padding:clamp(24px,4vw,54px);border:1px solid #a98d55;background:linear-gradient(140deg,#17140ff5,#090807f5);box-shadow:0 30px 120px #000,inset 0 0 55px #d7bd7c0a;transform:translateY(20px) scale(.98);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+    .tomb-intro-backdrop.show .tomb-intro-card{transform:translateY(0) scale(1)}
+    .tomb-intro-card:before{content:"";position:absolute;inset:9px;border:1px solid #a98d552b;pointer-events:none}
+    .tomb-visual{position:relative;min-height:350px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#82714a22,transparent 68%),#060605;border:1px solid #63533366}
+    .tomb-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:18px;opacity:.76;filter:brightness(.76) saturate(.78);animation:artifact-breathe 3.6s ease-in-out infinite alternate}
+    @keyframes artifact-breathe{from{transform:scale(.96) translateY(5px);opacity:.66}to{transform:scale(1.075) translateY(-4px);opacity:.94}}
+    .tomb-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#07060599,transparent 34%,transparent 68%,#07060555)}
+    .tomb-copy{position:relative;z-index:1;align-self:center}
+    .tomb-kicker{color:#bd9e5d;font-size:11px;letter-spacing:.32em}
+    .tomb-title{margin:12px 0 20px;color:#f0e2c2;font-size:clamp(27px,3.5vw,42px);font-weight:400;letter-spacing:.12em}
+    .tomb-narration{min-height:3.5em;margin:0 0 14px;color:#dfc781;font-size:clamp(17px,2vw,23px);line-height:1.8;letter-spacing:.1em;opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
+    .tomb-narration.show{opacity:1;transform:none}
+    .tomb-story{margin:0;color:#d2c8b5;font-size:15px;line-height:2;white-space:pre-line}
+    .tomb-meta{margin-top:14px;color:#a08d67;font-size:12px;letter-spacing:.08em}
+    .tomb-actions{display:flex;gap:10px;align-items:center;margin-top:24px}
+    .tomb-action{border:1px solid #a98d55;background:#211b11;color:#efdda9;padding:10px 17px;font:15px KaiTi,"楷体",serif;letter-spacing:.08em;cursor:pointer;text-decoration:none}
+    .tomb-action.primary{background:linear-gradient(135deg,#8c6b32,#604720);border-color:#d3b66b;color:#fff0c7}
+    .tomb-close{position:absolute;z-index:3;right:16px;top:16px;width:36px;height:36px;border:1px solid #8e7748;background:#100e0b;color:#ead8aa;font:18px KaiTi,serif;cursor:pointer}
+    .tomb-progress{position:absolute;z-index:2;left:0;bottom:0;width:0;height:2px;background:#d4b873;box-shadow:0 0 12px #d4b873;transition:width 8s linear}
+    .tomb-intro-card[data-site="zhao"] .tomb-visual{background:radial-gradient(ellipse at center,#826e4522,transparent 68%),#050504}
+    .tomb-intro-card[data-site="zhao"] .tomb-visual>img{opacity:0;animation:zhao-closeup 1.4s cubic-bezier(.2,.7,.2,1) 5s forwards;filter:brightness(.82) saturate(.72)}
+    @keyframes zhao-closeup{from{opacity:0;transform:scale(1)}to{opacity:.84;transform:scale(1.12)}}
+    .dual-plan{width:88%;max-height:78%;overflow:visible}
+    .consort-diagram{width:82%;height:82%;filter:drop-shadow(0 0 14px #c4a46740)}
+    .consort-diagram .stone{fill:#16130d;stroke:#c5a969;stroke-width:2}
+    .consort-diagram .line{fill:none;stroke:#c5a969;stroke-width:2;stroke-dasharray:540;stroke-dashoffset:540;animation:draw-plan 3.2s ease forwards}
+    .consort-diagram .inner{animation-delay:.7s}.consort-diagram .glyph{fill:#d9c38a;opacity:0;animation:details-reveal 1.1s ease 2.4s forwards}
+    .consort-diagram .seal{fill:none;stroke:#a94032;stroke-width:2;opacity:0;animation:details-reveal 1s ease 3.3s forwards}
+    .dual-plan .room,.dual-plan .partition,.dual-plan .coffin{fill:none;stroke:#c6ad70;stroke-width:2;filter:drop-shadow(0 0 5px #c5a45c66);stroke-dasharray:900;stroke-dashoffset:900;animation:draw-plan 2.6s ease forwards}
+    .dual-plan .partition{animation-delay:.7s}.dual-plan .coffin{stroke:#9a8051;stroke-width:1.5;animation-delay:1.2s}
+    .dual-plan .door{fill:#b49352;opacity:0;transform-origin:50% 50%;animation:ajar-door 1.5s ease 3s forwards;filter:drop-shadow(0 0 12px #e3c06a)}
+    @keyframes draw-plan{to{stroke-dashoffset:0}}
+    @keyframes ajar-door{0%{opacity:0;transform:rotate(0) scale(.5)}55%{opacity:1;transform:rotate(-24deg) scale(1.05)}100%{opacity:.8;transform:rotate(-18deg) scale(1)}}
+    .door-light{position:absolute;left:50%;top:50%;width:5px;height:100px;transform:translate(-50%,-50%);background:#efd28c;box-shadow:0 0 20px 8px #dab76777;opacity:0;animation:door-glow 2s ease 3.3s forwards}
+    @keyframes door-glow{0%{opacity:0;transform:translate(-50%,-50%) scaleY(.15)}55%{opacity:.7;transform:translate(-50%,-50%) scaleY(1)}100%{opacity:.32;transform:translate(-50%,-50%) scaleY(.78)}}
+    .bridge-details{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4px;padding:9%;opacity:0;animation:details-reveal 1.4s ease 5.4s forwards}
+    .bridge-details img{position:relative;inset:auto;width:100%;height:72%;padding:8px;object-fit:contain;opacity:.88;animation:none;filter:brightness(.82) saturate(.72);border-inline:1px solid #b6985c55}
+    @keyframes details-reveal{to{opacity:1}}
+    .tomb-intro-card[data-site="zhao"] .dual-plan{animation:plan-dim .9s ease 5s forwards}
+    @keyframes plan-dim{to{opacity:.08;transform:scale(.85)}}
+    @media(max-width:760px){.tomb-intro-card{grid-template-columns:1fr;gap:20px;padding:22px}.tomb-visual{min-height:220px;max-height:32vh}.tomb-copy{padding-bottom:8px}.tomb-title{margin:8px 0 12px}.tomb-story{font-size:14px}.tomb-actions{margin-top:16px}.tomb-close{right:8px;top:8px}}
+    @media(max-width:760px){.intro-panel{left:14px;top:auto;bottom:14px;transform:none;width:min(480px,calc(100vw - 28px));padding:22px}.brand{font-size:36px}.divider{margin:16px 0}.intro-copy{font-size:15px;line-height:1.8}.actions{margin-top:18px}.panel-foot{margin-top:16px}.map-controls{top:12px;right:12px}.legend{right:12px;bottom:12px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.artifact img{height:130px}}
+    @media(max-width:420px){.intro-panel{padding:19px}.brand{font-size:31px}.intro-copy{font-size:14px}.action{min-width:0;flex:1;padding:11px 8px;font-size:14px}.catalog-grid{gap:8px}.artifact img{height:105px}}
+  </style>
+</head>
+<body>
+  <div id="container" aria-label="成都明蜀王陵遗址地图"></div>
+  <div class="map-wash"></div>
+  <button class="return-intro" id="returnIntro" type="button">返回介绍</button>
+  <aside class="tomb-list" id="tombList" aria-label="遗址列表"><h2 class="tomb-list-title">遗址目录</h2><div class="tomb-list-items" id="tombListItems"></div></aside>
+  <div class="intro-panel">
+    <div class="eyebrow">Beyond the Tomb</div>
+    <h1 class="brand">见墓知明</h1>
+    <div class="brand-en">明蜀王陵 · 数字考古漫游</div>
+    <div class="divider">从遗址走进历史</div>
+    <p class="intro-copy">一座墓葬不仅记录墓主人的身份与生平，也通过建筑、装饰、器物和空间秩序，呈现特定时代的社会制度、审美观念和精神世界。</p>
+    <p class="intro-copy">本项目希望让用户从具体的考古证据出发，建立对明代宗室文化的整体认识。</p>
+    <nav class="actions" aria-label="探索入口">
+      <button class="action primary" id="exploreAll" type="button">探访遗址</button>
+      <button class="action" id="openCatalog" type="button">文物图鉴</button>
+    </nav>
+    <div class="panel-foot"><span>明 · 蜀藩王陵</span>　/　成都 · 正觉山</div>
+  </div>
+  <div class="map-controls"><button class="map-control" id="focusCore">核心陵区</button><button class="map-control" id="showAll">查看全域</button><button class="map-control map-music-control" id="mapMusicToggle" type="button" aria-pressed="false">音乐：播放</button></div><audio id="mapMusic" src="../2 僖王陵/音效/清平乐（关大洲）.mp3" autoplay preload="auto" loop></audio>
+  <div class="legend"><div class="legend-item"><i class="legend-dot featured"></i>可进入探索</div><div class="legend-item"><i class="legend-dot"></i>陵墓遗址</div></div>
+  <div class="catalog-backdrop" id="catalogBackdrop" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
+    <section class="catalog"><div class="catalog-head"><h2 id="catalogTitle">文物图鉴 · 明蜀王陵博物馆藏品</h2><button class="catalog-close" id="closeCatalog">关闭</button></div>
+      <div class="catalog-grid">
+        <figure class="artifact"><img src="../2%20%E5%83%96%E7%8E%8B%E9%99%B5/2%20%E5%89%8D%E5%BA%AD%20%E5%89%8D%E6%AE%BF/%E7%A2%91%E9%A2%9D.jpeg" alt="圹志碑额"><figcaption>圹志碑额</figcaption></figure>
+        <figure class="artifact"><img src="../2%20%E5%83%96%E7%8E%8B%E9%99%B5/2%20%E5%89%8D%E5%BA%AD%20%E5%89%8D%E6%AE%BF/%E7%A2%91%E6%96%87.jpeg" alt="圹志碑文"><figcaption>僖王圹志碑文</figcaption></figure>
+        <figure class="artifact"><img src="../2%20%E5%83%96%E7%8E%8B%E9%99%B5/2%20%E5%89%8D%E5%BA%AD%20%E5%89%8D%E6%AE%BF/%E9%BE%99%E7%BA%B9.png" alt="龙纹构件"><figcaption>龙纹构件</figcaption></figure>
+        <figure class="artifact"><img src="../2%20%E5%83%96%E7%8E%8B%E9%99%B5/2%20%E5%89%8D%E5%BA%AD%20%E5%89%8D%E6%AE%BF/%E5%89%8D%E5%BA%AD_%E7%9F%B3%E9%9B%95%E7%87%94%E7%82%89.jpeg" alt="石雕燔炉"><figcaption>石雕燔炉</figcaption></figure>
+        <figure class="artifact"><img src="../2%20%E5%83%96%E7%8E%8B%E9%99%B5/4%20%E4%B8%AD%E5%BA%AD/2%E9%BE%99%E6%A4%85%E7%BA%B9%E6%A0%B7.jpeg" alt="龙椅纹样"><figcaption>龙椅纹样</figcaption></figure>
+        <figure class="artifact"><img src="../2%20%E5%83%96%E7%8E%8B%E9%99%B5/5%20%E5%90%8E%E6%AE%BF/%E5%A3%81%E7%94%BB%E4%BA%91%E7%BA%B9.jpeg" alt="壁画云纹"><figcaption>寝殿壁画 · 云纹</figcaption></figure>
+        <figure class="artifact museum-object"><img src="../3%20%E6%98%AD%E7%8E%8B%E9%99%B5/%E7%8E%8B%E5%A6%83%E7%A2%91.jpg" alt="昭王陵王妃碑"><figcaption><strong>王妃碑</strong><span>昭王陵 · 墓志资料</span></figcaption></figure>
+        <figure class="artifact museum-object"><img src="../3%20%E6%98%AD%E7%8E%8B%E9%99%B5/%E8%BF%87%E4%BB%99%E6%A1%A5.jpg" alt="昭王陵过仙桥"><figcaption><strong>过仙桥</strong><span>昭王陵 · 墓室隔墙门洞</span></figcaption></figure>
+        <figure class="artifact museum-object"><img src="../3%20%E6%98%AD%E7%8E%8B%E9%99%B5/%E9%BE%99%E7%BA%B9%E6%95%B4%E4%BD%93.jpg" alt="昭王陵龙纹石刻"><figcaption><strong>龙纹石刻</strong><span>昭王陵 · 棺床装饰</span></figcaption></figure>
+        <figure class="artifact museum-object"><img src="../3%20%E6%98%AD%E7%8E%8B%E9%99%B5/%E4%B8%B9%E5%87%A4%E6%9C%9D%E9%98%B3%E5%9B%BE%E6%A1%88%20%E5%8F%B3%E8%BE%B9.jpg" alt="丹凤朝阳图案"><figcaption><strong>丹凤朝阳图案</strong><span>昭王陵 · 王妃棺室装饰</span></figcaption></figure>
+        <figure class="artifact museum-object"><img src="../5%20%E6%96%87%E7%89%A9%E9%A1%B5/%E6%98%8E%E7%90%89%E7%92%83%E5%85%A7%E4%BE%8D%E4%BF%91.jpg" alt="明琉璃內侍俑"><figcaption><strong>明琉璃內侍俑</strong><span>僖王陵</span></figcaption></figure>
+        <figure class="artifact museum-object"><img src="../5%20%E6%96%87%E7%89%A9%E9%A1%B5/%E6%98%8E%E4%B8%89%E5%BD%A9%E7%90%89%E7%92%83%E5%B0%86%E5%86%9B%E4%BF%91.jpg" alt="明三彩琉璃将军俑"><figcaption><strong>明三彩琉璃将军俑</strong><span>僖王陵</span></figcaption></figure>
+        <figure class="artifact museum-object"><img src="../5%20%E6%96%87%E7%89%A9%E9%A1%B5/%E6%98%8E%E7%90%89%E7%92%83%E8%BF%91%E4%BE%8D%E4%BF%91.jpg" alt="明琉璃近侍俑"><figcaption><strong>明琉璃近侍俑</strong><span>僖王陵</span></figcaption></figure>
+        <figure class="artifact museum-object"><img src="../5%20%E6%96%87%E7%89%A9%E9%A1%B5/%E6%98%8E%E4%B8%89%E5%BD%A9%E7%90%89%E7%92%83%E5%A9%A2%E5%A5%B3%E6%8D%A7%E9%A3%9F%E7%9B%92%E4%BF%91.jpg" alt="明三彩琉璃婢女捧食盒俑"><figcaption><strong>明三彩琉璃婢女捧食盒俑</strong><span>昭王陵</span></figcaption></figure>
+        <figure class="artifact museum-object"><img src="../5%20%E6%96%87%E7%89%A9%E9%A1%B5/%E6%98%8E%E4%B8%89%E5%BD%A9%E7%90%89%E7%92%83%E6%8A%9A%E7%90%B4%E4%BF%91.jpg" alt="明三彩琉璃抚琴俑"><figcaption><strong>明三彩琉璃抚琴俑</strong><span>昭王陵</span></figcaption></figure>
+        <figure class="artifact museum-object"><img src="../5%20%E6%96%87%E7%89%A9%E9%A1%B5/%E6%98%8E%E4%B8%89%E5%BD%A9%E7%90%89%E7%92%83%E8%83%A1%E4%BA%BA%E4%BF%91.jpg" alt="明三彩琉璃胡人俑"><figcaption><strong>明三彩琉璃胡人俑</strong><span>昭王陵</span></figcaption></figure>
+        <figure class="artifact museum-object"><img src="../5%20%E6%96%87%E7%89%A9%E9%A1%B5/%E6%98%8E%E4%B8%89%E5%BD%A9%E7%90%89%E7%92%83%E4%BB%AA%E4%BB%97%E4%BF%91.jpg" alt="明三彩琉璃仪仗俑"><figcaption><strong>明三彩琉璃仪仗俑</strong><span>昭王陵</span></figcaption></figure>
+        <figure class="artifact museum-object"><img src="../5%20%E6%96%87%E7%89%A9%E9%A1%B5/%E6%8C%81%E7%9B%BE%E4%BF%91.jpg" alt="持盾俑"><figcaption><strong>持盾俑</strong><span>明蜀王陵馆藏</span></figcaption></figure>
+        <figure class="artifact museum-object"><img src="../5%20%E6%96%87%E7%89%A9%E9%A1%B5/%E6%98%8E%E7%BA%A2%E9%99%B6%E8%BF%91%E4%BE%8D%E4%BF%91.jpg" alt="明红陶近侍俑"><figcaption><strong>明红陶近侍俑</strong><span>定王次妃墓</span></figcaption></figure>
+        <figure class="artifact museum-object"><img src="../5%20%E6%96%87%E7%89%A9%E9%A1%B5/%E6%98%8E%E4%B8%89%E5%BD%A9%E7%90%89%E7%92%83%E9%AA%91%E4%BB%95%E4%BF%91.jpg" alt="明三彩琉璃骑仕俑"><figcaption><strong>明三彩琉璃骑仕俑</strong><span>定王次妃墓</span></figcaption></figure>
+      </div><p class="catalog-note">收录遗址现场资料与明蜀王陵博物馆公布的文物图像，并标注所属墓葬。点击地图遗址点，可查看对应介绍。</p>
+    </section>
+  </div>
+  <div class="tomb-intro-backdrop" id="tombIntro" role="dialog" aria-modal="true" aria-labelledby="tombIntroTitle" aria-hidden="true">
+    <article class="tomb-intro-card" id="tombIntroCard" data-site="">
+      <button class="tomb-close" id="closeTombIntro" aria-label="返回地图">×</button>
+      <div class="tomb-visual" id="tombVisual"></div>
+      <div class="tomb-copy"><div class="tomb-kicker" id="tombKicker">明蜀王陵 · 遗址介绍</div><h2 class="tomb-title" id="tombIntroTitle"></h2><p class="tomb-narration" id="tombNarration"></p><p class="tomb-story" id="tombStory"></p><div class="tomb-meta" id="tombMeta"></div><div class="tomb-actions" id="tombActions"></div></div>
+      <div class="tomb-progress" id="tombProgress"></div>
+    </article>
+  </div>
+  <script>window._AMapSecurityConfig={securityJsCode:'bf7cc7c1577d302e5628215a59813d50'};</script>
+  <script src="https://webapi.amap.com/maps?v=2.0&key=213b807c452381b658fa911c27be6245&plugin=AMap.DistrictSearch"></script>
+  <script>
+    const tombData=[
+      {id:'xi',name:'蜀僖王陵',era:'明 · 第三代蜀王',lng:104.18948,lat:30.643223,type:'explore',href:'../2%20%E5%83%96%E7%8E%8B%E9%99%B5/explore.html',visual:'../2%20%E5%83%96%E7%8E%8B%E9%99%B5/2%20%E5%89%8D%E5%BA%AD%20%E5%89%8D%E6%AE%BF/%E5%89%8D%E5%BA%AD%20%E5%89%8D%E6%AE%BF.jpg',narration:'一座仿照王府规制营建的地下陵寝',story:'墓主朱友壎为明代第三代蜀王。地宫以中轴线组织空间，石构仿木，层层院落由前向后展开。碑志、燔炉、宝座与寝宫，共同构成“事死如事生”的地下秩序。',meta:'龙泉驿 · 正觉山 · 1978年发掘',duration:4700},
+      {id:'zhao',name:'蜀昭王陵',era:'明 · 第八代蜀王',lng:104.189904,lat:30.643841,type:'explore',href:'../3%20%E6%98%AD%E7%8E%8B%E9%99%B5/explore.html',visual:'../3%20%E6%98%AD%E7%8E%8B%E9%99%B5/%E8%BF%87%E4%BB%99%E6%A1%A5%E5%B0%8F%E9%97%A8%E7%BB%86%E8%8A%82%E5%9B%BE.jpeg',narration:'如果说僖王陵是一座人的地下王府，那么昭王陵，是两个人的并置王庭。',story:'第八代蜀王朱宾瀚与王妃刘氏合葬于此，中庭之后，左右棺室并排展开。两室之间，隔墙上留着一道半开的门，俗称“过仙桥”——生前恩爱，身后仍可相望。1992年，因成渝高速建设，墓室从原址整体迁建至此，原冢留在白鹤村。一座合葬墓，被完整地搬到了另一处安放。',meta:'白鹤村原址 · 1992年整体迁建',duration:14500},
+      {id:'ding-consort',name:'蜀定王次妃墓',era:'明 · 蜀定王次妃',lng:104.193783,lat:30.644583,type:'basic',visualSvg:`<svg class="consort-diagram" viewBox="0 0 360 330" role="img" aria-label="次妃墓石构示意图"><path class="stone" d="M62 283V113L180 44 298 113V283Z"/><path class="line" d="M62 113 180 44 298 113M80 123H280V270H80ZM100 145H260V270H100ZM120 172H240V270H120Z"/><path class="line inner" d="M143 270V207Q180 168 217 207V270M133 270H227M145 194H215"/><text class="glyph" x="180" y="106" text-anchor="middle" font-size="17">王氏圹志</text><path class="seal" d="M158 222h44v44h-44zM166 230h28v28h-28z"/><path class="line inner" d="M68 295H292M92 306H268"/></svg>`,narration:'一座为母而建的王妃陵寝',story:'墓主为蜀定王朱友垓的次妃王氏，是成都左护卫中所副千户王敏之女。成化九年（1473年）敕封为蜀定王次妃，弘治七年（1494年）病逝，享年五十五岁。她的儿子朱申凿后来成为第七代蜀王（蜀惠王）。惠王以孝著称，为母修建了规模宏大的陵墓，突破了传统次妃墓葬礼制。',meta:'成都左护卫中所副千户王敏之女 · 1473年敕封 · 1494年病逝',duration:10500,narrationSteps:[{at:3500,text:'她的儿子朱申凿，后来成为第七代蜀王。'},{at:7000,text:'惠王以孝著称，为母修建了规模宏大的陵墓。'}]},
+      {id:'huai',name:'明蜀怀王陵',era:'明 · 第六代蜀王',lng:104.136916,lat:30.593992,type:'basic',visual:'../4%20%E5%85%B6%E4%BB%96%E9%81%97%E5%9D%80/%E6%80%80%E7%8E%8B%E9%99%B5/%E5%9C%B0%E5%AE%AB%E5%85%AB%E5%AD%97%E5%A2%99%E5%8F%8A%E6%AD%A3%E9%97%A8%E5%9B%BE%E7%BA%B8.jpg',narration:'一座被黄土重新封存的王陵',story:'怀王朱申鈘（yǐ）是明朝第六代蜀王，朱元璋曾孙、定王朱友垓嫡长子，与王妃徐氏合葬于此，俗称“石皇坟”。他生于正统十三年（1448年），天顺八年（1464年）袭封，成化七年（1471年）去世，谥怀。2004年3月，怀王陵开始抢救性发掘，半年后原址回填。自此，黄土将地宫重新封存，人间再无可进入的“明蜀怀王陵”。',meta:'成都龙泉驿 · 俗称“石皇坟” · 2004年抢救性发掘后回填',duration:0},
+      {id:'yuelian',name:'朱悦燫墓',era:'明 · 蜀献王世子',lng:104.07777,lat:30.731953,type:'basic',visual:'../4%20%E5%85%B6%E4%BB%96%E9%81%97%E5%9D%80/朱悦燫墓/正视图.jpg',narration:'王府形制，石上重现',story:'朱悦燫是蜀献王朱椿长子。地宫模拟王府形制建造，沿中轴由大门、二门、正殿、中庭、圜殿通向后殿陵寝。墓室规模宏大，现存明蜀王陵地宫中面积最大，石刻与仿木构件装饰尤为精细。',meta:'成都凤凰山 · 现存明蜀王陵地宫中规模最大者',duration:0}
+    ];
+    let map,markers=[],introTimers=[],introNavigation=0,activeIntro=null;
+    const introEls={backdrop:document.querySelector('#tombIntro'),card:document.querySelector('#tombIntroCard'),visual:document.querySelector('#tombVisual'),title:document.querySelector('#tombIntroTitle'),narration:document.querySelector('#tombNarration'),story:document.querySelector('#tombStory'),meta:document.querySelector('#tombMeta'),kicker:document.querySelector('#tombKicker'),actions:document.querySelector('#tombActions'),progress:document.querySelector('#tombProgress')};
+    const clearIntroTimers=()=>{introTimers.forEach(clearTimeout);introTimers=[];clearTimeout(introNavigation);introNavigation=0};
+    function setNarration(text){introEls.narration.classList.remove('show');setTimeout(()=>{introEls.narration.textContent=text;introEls.narration.classList.add('show')},120)}
+    function openTombIntro(tomb){
+      clearIntroTimers();activeIntro=tomb;introEls.card.dataset.site=tomb.id;introEls.title.textContent=tomb.name;introEls.kicker.textContent=`${tomb.era} · 遗址影像与空间叙事`;introEls.story.textContent=tomb.story;introEls.meta.textContent=tomb.meta;
+      introEls.visual.innerHTML=tomb.visualSvg||`<img src="${tomb.visual}" alt="${tomb.name}遗址资料图">`;
+      if(tomb.id==='zhao') introEls.visual.insertAdjacentHTML('beforeend',`<svg class="dual-plan" viewBox="0 0 500 330" aria-hidden="true"><path class="room" d="M46 60H454V270H46Z"/><path class="room" d="M62 76H242V254H62Z M258 76H438V254H258Z"/><path class="partition" d="M250 60V140 M250 195V270"/><rect class="coffin" x="108" y="130" width="90" height="62" rx="5"/><rect class="coffin" x="302" y="130" width="90" height="62" rx="5"/><path class="door" d="M249 140L224 161V195L249 195Z"/><text x="144" y="225" fill="#ad9662" text-anchor="middle" font-size="12">左室</text><text x="348" y="225" fill="#ad9662" text-anchor="middle" font-size="12">右室</text></svg><i class="door-light"></i><div class="bridge-details"><img src="../3%20%E6%98%AD%E7%8E%8B%E9%99%B5/%E8%BF%87%E4%BB%99%E6%A1%A5%E4%BE%A7%E9%9D%A2%E5%9B%BE.jpeg" alt="过仙桥侧面纹样"><img src="../3%20%E6%98%AD%E7%8E%8B%E9%99%B5/%E4%B8%AD%E5%BA%AD%E5%B7%A6%E5%8F%B3%E4%B8%A4%E4%BE%A7.jpeg" alt="昭王陵左右棺室">`);
+      setNarration(tomb.narration);introEls.actions.innerHTML='';introEls.progress.style.transition='none';introEls.progress.style.width='0';
+      introEls.backdrop.classList.add('show');introEls.backdrop.setAttribute('aria-hidden','false');requestAnimationFrame(()=>{introEls.progress.style.transition=`width ${tomb.duration}ms linear`;introEls.progress.style.width='100%'});
+      if(tomb.id==='zhao'){
+        introTimers.push(setTimeout(()=>setNarration('中庭之后，左右棺室并排展开。'),3600));
+        introTimers.push(setTimeout(()=>setNarration('两室之间，隔墙上一扇半开的门，俗称“过仙桥”。'),6900));
+        introTimers.push(setTimeout(()=>setNarration('生前恩爱，身后仍可相望。'),10100));
+        introTimers.push(setTimeout(()=>setNarration('1992年，墓室整体迁建；原冢留在白鹤村。'),12100));
+      }
+      (tomb.narrationSteps||[]).forEach(step=>introTimers.push(setTimeout(()=>setNarration(step.text),step.at)));
+      if(tomb.href){
+        const skip=document.createElement('button');skip.className='tomb-action primary';skip.textContent='跳过动画，直接进入';skip.onclick=()=>{clearIntroTimers();location.href=tomb.href};introEls.actions.append(skip);
+        introNavigation=setTimeout(()=>{if(activeIntro===tomb){introEls.backdrop.classList.remove('show');introEls.backdrop.setAttribute('aria-hidden','true');introNavigation=setTimeout(()=>location.href=tomb.href,650)}},tomb.duration);
+      }else{
+        const close=document.createElement('button');close.className='tomb-action';close.textContent='返回地图';close.onclick=closeTombIntro;introEls.actions.append(close);
+      }
+    }
+    function closeTombIntro(){clearIntroTimers();activeIntro=null;introEls.backdrop.classList.remove('show');introEls.backdrop.setAttribute('aria-hidden','true')}
+    document.querySelector('#closeTombIntro').onclick=closeTombIntro;introEls.backdrop.addEventListener('click',e=>{if(e.target===introEls.backdrop)closeTombIntro()});
+    let mapReady=false;
+    function initMap(mask){
+      map=new AMap.Map('container',{zoom:12,center:[104.16,30.63],mask:mask||undefined,mapStyle:'amap://styles/darkblue',viewMode:'2D',resizeEnable:true,showLabel:true});
+      tombData.forEach(tomb=>{
+        const cls=tomb.type==='explore'?'marker-explore':'marker-basic';
+        const marker=new AMap.Marker({position:[tomb.lng,tomb.lat],content:`<div class="map-point" data-id="${tomb.id}" title="${tomb.name}"><i class="${cls}"></i><span class="map-point-label">${tomb.name}</span></div>`,anchor:'center',zIndex:tomb.type==='explore'?120:100,offset:new AMap.Pixel(0,0)});
+        marker.on('click',()=>openTombIntro(tomb));markers.push(marker);
+      });
+      map.add(markers);mapReady=true;
+      map.on('zoomend',()=>{
+        const spread=map.getZoom()<13.5;
+        markers.forEach((marker,i)=>marker.setOffset(spread&&i<3?new AMap.Pixel([-34,0,34][i],i===1?10:-10):new AMap.Pixel(0,0)));
+      });
+      markers.forEach((marker,i)=>marker.setOffset(i<3?new AMap.Pixel([-34,0,34][i],i===1?10:-10):new AMap.Pixel(0,0)));
+      document.querySelector('#focusCore').onclick=()=>map.setZoomAndCenter(16.1,[104.191,30.644],true,650);
+      document.querySelector('#showAll').onclick=()=>map.setFitView(markers,false,[100,100,100,100],15);
+      document.querySelector('#exploreAll').onclick=()=>{document.body.classList.add('map-exploring');map.setFitView(markers,false,[105,105,105,105],15)};document.querySelector('#returnIntro').onclick=()=>document.body.classList.remove('map-exploring');document.querySelector('#tombListItems').replaceChildren(...tombData.map(tomb=>{const button=document.createElement('button');button.type='button';button.className='tomb-list-item';button.innerHTML=`${tomb.name}<small>${tomb.era}</small>`;button.onclick=()=>{map.setZoomAndCenter(15.2,[tomb.lng,tomb.lat],true,500);openTombIntro(tomb)};return button}));document.querySelectorAll('.ornament').forEach(node=>node.remove());
+    }
+    if(window.AMap){
+      const districtSearch=new AMap.DistrictSearch({subdistrict:0,extensions:'all',level:'city'});
+      districtSearch.search('成都市',(status,result)=>{
+        if(status==='complete'&&result.districtList?.[0]?.boundaries){const mask=result.districtList[0].boundaries.map(boundary=>[boundary]);initMap(mask)}else initMap();
+      });
+    }
+    const backdrop=document.querySelector('#catalogBackdrop');
+    document.querySelector('#openCatalog').addEventListener('click',()=>backdrop.classList.add('show'));
+    document.querySelector('#closeCatalog').addEventListener('click',()=>backdrop.classList.remove('show'));
+    backdrop.addEventListener('click',event=>{if(event.target===backdrop)backdrop.classList.remove('show')});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'){backdrop.classList.remove('show');closeTombIntro()}});
+    const mapMusic=document.querySelector('#mapMusic'),mapMusicToggle=document.querySelector('#mapMusicToggle');mapMusic.volume=.25;let mapMusicOn=false;function syncMapMusic(){mapMusicOn=!mapMusic.paused;mapMusicToggle.textContent=mapMusicOn?'音乐：关闭':'音乐：播放';mapMusicToggle.setAttribute('aria-pressed',String(mapMusicOn))}async function startMapMusic(){try{await mapMusic.play();syncMapMusic()}catch(e){syncMapMusic()}}function stopMapMusic(){mapMusic.pause();syncMapMusic()}mapMusicToggle.addEventListener('click',()=>mapMusicOn?stopMapMusic():startMapMusic());mapMusic.play().then(syncMapMusic).catch(syncMapMusic);document.addEventListener('pointerdown',event=>{if(!mapMusicOn&&!event.target.closest('#mapMusicToggle'))startMapMusic()},{once:true});
+  </script>
+</body>
+</html>
