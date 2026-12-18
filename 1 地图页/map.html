@@ -128,7 +128,7 @@
   <script>
     (()=>{
       const music=document.querySelector('#mapMusic'),toggle=document.querySelector('#mapMusicToggle');
-      music.volume=.25;
+      music.volume=.125;
       let playing=false;
       const sync=()=>{playing=!music.paused;toggle.textContent=playing?'音乐：关闭':'音乐：播放';toggle.setAttribute('aria-pressed',String(playing))};
       const start=()=>music.play().then(sync).catch(sync);
